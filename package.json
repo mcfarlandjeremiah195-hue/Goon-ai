@@ -1,0 +1,8 @@
+{
+  "name": "goon-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GOON AI - a personal AI assistant website",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
