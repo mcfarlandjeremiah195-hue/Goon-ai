@@ -6,8 +6,8 @@ const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, "public");
 const PORT = Number(process.env.PORT || 3000);
 const API_KEY = process.env.AI_API_KEY || "";
-const API_BASE = (process.env.AI_API_BASE || "https://api.openai.com/v1").replace(/\/+$/, "");
-const MODEL = process.env.AI_MODEL || "gpt-4.1-mini";
+const API_BASE = (process.env.AI_API_BASE || "https://api.groq.com/openai/v1").replace(/\/+$/, "");
+const MODEL = process.env.AI_MODEL || "openai/gpt-oss-120b";
 
 const mime = {
   ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8",
@@ -30,7 +30,7 @@ function readBody(req) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   if (req.method === "GET" && url.pathname === "/api/status") {
-    return send(res, 200, {configured: Boolean(API_KEY), model: MODEL, provider: API_BASE.includes("openai.com") ? "OpenAI API" : "Custom OpenAI-compatible API"});
+    return send(res, 200, {configured: Boolean(API_KEY), model: MODEL, provider: API_BASE.includes("groq.com") ? "Groq (OpenAI-compatible)" : (API_BASE.includes("openai.com") ? "OpenAI API" : "Custom OpenAI-compatible API")});
   }
   if (req.method === "POST" && url.pathname === "/api/chat") {
     if (!API_KEY) return send(res, 503, {error:"GOON AI needs an API key. Add AI_API_KEY to your environment, then restart the server."});

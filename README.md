@@ -1,34 +1,29 @@
-# GOON AI
+# GOON AI — Groq Free Provider
 
-A responsive AI assistant website with a chat interface, conversation history, local preferences, copy buttons, mobile layout, and optional image attachments (vision-capable models/providers only).
+GOON AI is a mobile-friendly AI chat website. This build is configured to use Groq's OpenAI-compatible API with `openai/gpt-oss-120b`.
 
-## Deploy from a phone
+## Configure the free provider
 
-See [PHONE-DEPLOY.md](PHONE-DEPLOY.md). The included `render.yaml` lets Render deploy this Node.js website from a GitHub repository.
+1. Create/sign in to a Groq account: https://console.groq.com/
+2. Create an API key: https://console.groq.com/keys
+3. In Render, open the `goon-ai` service → Environment.
+4. Set `AI_API_KEY` to the new Groq key. Do not put the key in GitHub or browser code.
+5. Set `AI_API_BASE` to `https://api.groq.com/openai/v1`.
+6. Set `AI_MODEL` to `openai/gpt-oss-120b`.
+7. Save changes and redeploy.
+
+The free Groq plan has rate limits; availability and exact limits can change. Check https://console.groq.com/docs/rate-limits. This model is text-only in this app; image uploads are not supported by this selected model.
+
+## Deploy
+
+Render reads `render.yaml` from the repository root. Push the project files to GitHub, then use Render's Manual Sync/Deploy if needed.
 
 ## Run locally
 
-Requires Node.js 18 or newer.
+Requires Node.js 18 or newer:
 
 ```bash
 npm start
 ```
 
 Open http://localhost:3000.
-
-## Connect the AI
-
-Set these environment variables in your hosting provider:
-
-- `AI_API_KEY` — your provider API key (keep it secret)
-- `AI_API_BASE` — defaults to `https://api.openai.com/v1`
-- `AI_MODEL` — defaults to `gpt-4.1-mini`
-- `PORT` — defaults to `3000`
-
-The server uses an OpenAI-compatible Chat Completions endpoint. A provider/model that supports image input is required for image analysis.
-
-## Notes
-
-- Chat history and preferences are stored in the current browser using localStorage.
-- Clear history from the sidebar to remove saved chats on that browser.
-- No API key is included. API usage may incur charges with your provider.
